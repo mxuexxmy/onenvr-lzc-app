@@ -1,0 +1,26 @@
+lzc-sdk-version: "0.1"
+name: OneNVR
+package: xyz.mxue.onenvr
+version: 0.0.1
+description: 这是一个简单而轻便的网络视频录像机（NVR），旨在运行在廉价的硬件上，例如带有硬盘的 Raspberry
+  Pi。全天候保存网络摄像机的视频流。录制的文件可以通过本地 Web 界面浏览。
+homepage: https://github.com/cyb3rdoc/onenvr
+author: cyb3rdoc
+application:
+  subdomain: onenvr
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://onenvr.xyz.mxue.onenvr.lzcapp:5000/
+services:
+  onenvr:
+    image: registry.lazycat.cloud/mxuexxmy/cyb3rdoc/onenvr:6e2538c5065af6c2
+    environment:
+      - TZ=Asia/Shanghai
+      - DEBUG=false
+    binds:
+      - /lzcapp/var/config:/config
+      - /lzcapp/var/storage:/storage

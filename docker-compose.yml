@@ -1,0 +1,13 @@
+services:
+  onenvr:
+    container_name: onenvr
+    hostname: onenvr
+    image: cyb3rdoc/onenvr:latest
+    ports:
+      - "5050:5000"
+    volumes:
+      - ./config:/config
+      - ./storage:/storage
+    environment:
+      - TZ=Asia/Shanghai
+      - DEBUG=false

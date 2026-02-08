@@ -1,0 +1,32 @@
+{
+  "name": "OneNVR",
+  "package": "xyz.mxue.onenvr",
+  "description": "这是一个简单而轻便的网络视频录像机（NVR），旨在运行在廉价的硬件上，例如带有硬盘的 Raspberry Pi。全天候保存网络摄像机的视频流。录制的文件可以通过本地 Web 界面浏览。",
+  "homepage": "https://github.com/cyb3rdoc/onenvr",
+  "author": "cyb3rdoc",
+  "app_features": [],
+  "subdomain": "onenvr",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "onenvr_5050_5000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_cyb3rdoc_onenvr_latest": {
+    "originalImage": "cyb3rdoc/onenvr:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/cyb3rdoc/onenvr:6e2538c5065af6c2",
+    "timestamp": "2025-04-12T06:28:19.539Z"
+  },
+  "onenvr_volume_/config_action": "emptyDir",
+  "onenvr_volume_/config_location": "app_data",
+  "onenvr_volume_/storage_action": "emptyDir",
+  "onenvr_volume_/storage_location": "app_data"
+}
